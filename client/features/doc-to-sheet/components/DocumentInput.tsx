@@ -87,7 +87,7 @@ const DocumentInput = ({
         id="document-input-panel"
         role="tabpanel"
         aria-labelledby={`tab-${inputMode}`}
-        hidden={!showBody}
+        hidden={!showBody || (inputMode === 'upload' && !showDropZone)}
       >
         {inputMode === 'upload' && showDropZone ? (
           <>
