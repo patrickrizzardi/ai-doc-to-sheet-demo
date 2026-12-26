@@ -2,9 +2,9 @@ import type { AiField } from './extractionSchemas.ts';
 import type { ProviderId } from './providerCatalog.ts';
 import type { FieldReview } from './reviewFields.ts';
 
-export type DocumentSource = 'pdf' | 'text';
+type DocumentSource = 'pdf' | 'text';
 
-export interface DocumentDecorations {
+interface DocumentDecorations {
   readonly handwriting: string;
   readonly stamp: string;
 }
@@ -18,7 +18,7 @@ export interface LoadedDocument {
   readonly decorations: DocumentDecorations | null;
 }
 
-export type DocumentProblemKind =
+type DocumentProblemKind =
   'no_text_found' | 'too_large' | 'not_a_pdf' | 'empty_text' | 'too_long' | 'no_file';
 
 export interface DocumentProblem {
@@ -32,7 +32,7 @@ export type ReadDocumentResult =
   | { readonly ok: true; readonly document: LoadedDocument }
   | { readonly ok: false; readonly problem: DocumentProblem };
 
-export type ProviderProblemKind =
+type ProviderProblemKind =
   'timeout' | 'not_configured' | 'rejected' | 'unreachable' | 'invalid_output';
 
 export interface ProviderProblem {
@@ -64,7 +64,7 @@ export type CheckResult =
     }
   | { readonly ok: false; readonly message: string };
 
-export interface CostExample {
+interface CostExample {
   readonly provider: ProviderId;
   readonly name: string;
   readonly display: string;

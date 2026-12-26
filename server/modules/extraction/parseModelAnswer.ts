@@ -10,7 +10,7 @@ export type ParsedAnswer =
   | { readonly ok: true; readonly aiFields: Array<AiField> }
   | { readonly ok: false; readonly complaint: string };
 
-const unfence = (answer: string): string => {
+const stripCodeFence = (answer: string): string => {
   const trimmed = answer.trim();
   return CODE_FENCE.exec(trimmed)?.[1] ?? trimmed;
 };
@@ -18,7 +18,7 @@ const unfence = (answer: string): string => {
 export const parseModelAnswer = (kind: DocumentKind, answer: string): ParsedAnswer => {
   let json: unknown = null;
   try {
-    json = JSON.parse(unfence(answer));
+    json = JSON.parse(stripCodeFence(answer));
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     return { ok: false, complaint: `The answer was not valid JSON (${detail}).` };

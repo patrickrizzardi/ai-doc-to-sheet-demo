@@ -1,9 +1,9 @@
-export interface MetaRow {
+interface MetaRow {
   readonly label: string;
   readonly value: string;
 }
 
-export interface TableRow {
+interface TableRow {
   readonly description: string;
   readonly amount: string;
 }

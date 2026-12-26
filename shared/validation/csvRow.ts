@@ -3,7 +3,7 @@ import type { DocumentKind } from './documentSchemas.ts';
 import type { FieldReview } from './reviewFields.ts';
 import { serializeCsv } from '../utils/csv.ts';
 
-export const NEEDS_REVIEW_COLUMN = 'needs_review';
+const NEEDS_REVIEW_COLUMN = 'needs_review';
 const REVIEW_NAME_SEPARATOR = '; ';
 
 export interface CsvRow {

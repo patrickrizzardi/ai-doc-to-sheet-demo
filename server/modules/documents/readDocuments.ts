@@ -3,7 +3,7 @@ import { extractText, getDocumentProxy } from 'unpdf';
 import type { ReadDocumentResult } from '@shared/validation/actionResults.ts';
 
 export const MAX_PDF_BYTES = 10 * 1024 * 1024;
-export const MAX_TEXT_CHARACTERS = 30_000;
+const MAX_TEXT_CHARACTERS = 30_000;
 const PDF_SIGNATURE = '%PDF-';
 
 const wordsIn = (text: string): number => text.split(/\s+/).filter((word) => word !== '').length;

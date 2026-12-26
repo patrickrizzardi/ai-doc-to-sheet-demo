@@ -8,7 +8,7 @@ import {
   parseAmountToCents,
 } from './fieldValidators.ts';
 
-export type FieldStatus = 'ok' | 'flag' | 'edited';
+type FieldStatus = 'ok' | 'flag' | 'edited';
 
 export interface FieldReview {
   readonly name: string;

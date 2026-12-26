@@ -11,7 +11,7 @@ import type { ProviderId } from '@shared/validation/providerCatalog.ts';
 import { reviewFields } from '@shared/validation/reviewFields.ts';
 import type { FieldReview } from '@shared/validation/reviewFields.ts';
 
-export type Phase = 'empty' | 'extracting' | 'results' | 'error-file' | 'error-provider';
+type Phase = 'empty' | 'extracting' | 'results' | 'error-file' | 'error-provider';
 export type InputMode = 'upload' | 'paste';
 export type ExtractStep = 'read' | 'extract' | 'check';
 
@@ -39,7 +39,7 @@ export interface DocToSheetState {
   readonly results: ExtractionResults | null;
 }
 
-export type InputAction =
+type InputAction =
   | { readonly type: 'kindChosen'; readonly kind: DocumentKind }
   | { readonly type: 'providerChosen'; readonly provider: ProviderId }
   | { readonly type: 'inputModeChosen'; readonly inputMode: InputMode }
@@ -47,7 +47,7 @@ export type InputAction =
   | { readonly type: 'fileChosen'; readonly file: File | null }
   | { readonly type: 'inputHintShown'; readonly hint: string };
 
-export type RunAction =
+type RunAction =
   | { readonly type: 'runStarted' }
   | { readonly type: 'documentRead'; readonly document: LoadedDocument }
   | { readonly type: 'documentFailed'; readonly problem: DocumentProblem }

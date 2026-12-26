@@ -4,9 +4,7 @@ import { DOCUMENT_KINDS, fieldDefinitionsOf } from './documentSchemas.ts';
 import type { DocumentKind } from './documentSchemas.ts';
 import { PROVIDER_IDS } from './providerCatalog.ts';
 
-export const CONFIDENCE_LEVELS = ['high', 'low'] as const;
-
-export type Confidence = (typeof CONFIDENCE_LEVELS)[number];
+const CONFIDENCE_LEVELS = ['high', 'low'] as const;
 
 const rawFieldSchema = z.strictObject({
   value: z.string().nullable(),
@@ -15,7 +13,7 @@ const rawFieldSchema = z.strictObject({
   quote: z.string().nullable(),
 });
 
-export type RawField = z.infer<typeof rawFieldSchema>;
+type RawField = z.infer<typeof rawFieldSchema>;
 
 export interface RawExtraction {
   readonly fields: Readonly<Record<string, RawField>>;
@@ -44,7 +42,5 @@ export const exportRequestSchema = z.strictObject({
   values: z.record(z.string(), z.string()),
   editedNames: z.array(z.string()),
 });
-
-export type ExportRequest = z.infer<typeof exportRequestSchema>;
 
 export const providerIdSchema = z.enum(PROVIDER_IDS);

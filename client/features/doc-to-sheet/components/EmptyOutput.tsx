@@ -10,22 +10,21 @@ interface EmptyOutputProps {
   readonly kind: DocumentKind;
 }
 
-const EmptyOutput = ({ kind }: EmptyOutputProps): ReactElement => {
+const hintOf = (kind: DocumentKind): string => {
   const { fields, label } = DOCUMENT_DEFINITIONS[kind];
-  return (
-    <div>
-      <div className={styles.emptyMessage}>
-        <p>
-          <b>Nothing extracted yet.</b> Add a document and choose Extract fields.
-        </p>
-        <p className={styles.muted}>
-          You&apos;ll get these {fields.length} {label.toLowerCase()} fields. Anything the AI
-          isn&apos;t sure about, or that doesn&apos;t add up, is marked yellow for you to check.
-        </p>
-      </div>
-      <GhostLedger kind={kind} variant="empty" />
-    </div>
-  );
+  return `You'll get these ${fields.length} ${label.toLowerCase()} fields. Anything the AI isn't sure about, or that doesn't add up, is marked yellow for you to check.`;
 };
+
+const EmptyOutput = ({ kind }: EmptyOutputProps): ReactElement => (
+  <div>
+    <div className={styles.emptyMessage}>
+      <p>
+        <b>Nothing extracted yet.</b> Add a document and choose Extract fields.
+      </p>
+      <p className={styles.muted}>{hintOf(kind)}</p>
+    </div>
+    <GhostLedger kind={kind} variant="empty" />
+  </div>
+);
 
 export default EmptyOutput;

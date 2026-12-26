@@ -97,8 +97,5 @@ export const DOCUMENT_DEFINITIONS: Record<DocumentKind, DocumentDefinition> = {
   },
 };
 
-export const isDocumentKind = (value: string): value is DocumentKind =>
-  DOCUMENT_KINDS.some((kind) => kind === value);
-
 export const fieldDefinitionsOf = (kind: DocumentKind): ReadonlyArray<FieldDefinition> =>
   DOCUMENT_DEFINITIONS[kind].fields;

@@ -1,8 +1,8 @@
 import type { LoadedDocument } from '@shared/validation/actionResults.ts';
 
-export const SAMPLE_INVOICE_FILE_NAME = 'invoice_brightline_0317.pdf';
+const SAMPLE_INVOICE_FILE_NAME = 'invoice_brightline_0317.pdf';
 
-export const SAMPLE_INVOICE_TEXT = [
+const SAMPLE_INVOICE_TEXT = [
   'BRIGHTLINE Plumbing & Heating Ltd.',
   'Unit 4, Carrow Works, Norwich NR1 2DD · VAT GB 284 1193 07',
   'Invoice no: INV-20431',
