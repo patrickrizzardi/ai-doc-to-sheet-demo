@@ -91,3 +91,19 @@ test('Medium: a provider that does not answer in time is a timeout problem, and 
   const missing = await createOpenAiAdapter(withoutKey.config).complete(request);
   expect(!missing.ok && missing.problem.kind).toBe('not_configured');
 });
+
+test('Medium: a copied .env.example with empty keys still runs the mock and reports missing keys as not_configured', async () => {
+  const copiedExample = readProviderConfig({
+    OPENAI_API_KEY: 'test-openai-key',
+    ANTHROPIC_API_KEY: '',
+    OPENAI_BASE_URL: '',
+    PROVIDER_TIMEOUT_MS: '',
+  });
+  if (!copiedExample.ok) {
+    throw new Error(copiedExample.message);
+  }
+  expect(copiedExample.config.anthropicKey).toBeUndefined();
+  expect(copiedExample.config.openaiBaseUrl).toBe('https://api.openai.com');
+  const missing = await createAnthropicAdapter(copiedExample.config).complete(request);
+  expect(!missing.ok && missing.problem.kind).toBe('not_configured');
+});

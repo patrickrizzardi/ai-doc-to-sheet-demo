@@ -28,10 +28,15 @@ export type ProviderConfigResult =
   | { readonly ok: true; readonly config: ProviderConfig }
   | { readonly ok: false; readonly message: string };
 
+const withoutEmptyValues = (
+  environment: Readonly<Record<string, string | undefined>>,
+): Record<string, string | undefined> =>
+  Object.fromEntries(Object.entries(environment).filter(([, value]) => value !== ''));
+
 export const readProviderConfig = (
   environment: Readonly<Record<string, string | undefined>>,
 ): ProviderConfigResult => {
-  const parsed = environmentSchema.safeParse(environment);
+  const parsed = environmentSchema.safeParse(withoutEmptyValues(environment));
   if (!parsed.success) {
     const [issue] = parsed.error.issues;
     return {
