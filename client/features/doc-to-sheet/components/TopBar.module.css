@@ -1,0 +1,89 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--topbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: 0 var(--pad);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+
+.tag {
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r1);
+  padding: 0 var(--s1);
+}
+
+.grow {
+  flex: 1;
+}
+
+.providerField {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.select {
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r1);
+  background: var(--surface);
+  padding: 0 var(--s5) 0 var(--s3);
+  color: var(--text);
+  min-width: 0;
+}
+
+.themeButton {
+  height: 36px;
+  min-width: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r1);
+  background: var(--surface);
+  cursor: pointer;
+  color: var(--text);
+  padding: 0 var(--s2);
+}
+
+@media (max-width: 639px) {
+  .top {
+    gap: var(--s2);
+  }
+
+  .providerField {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .select {
+    width: 100%;
+  }
+
+  .label,
+  .tag,
+  .grow {
+    display: none;
+  }
+
+  .select,
+  .themeButton {
+    min-height: 44px;
+  }
+}

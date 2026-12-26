@@ -1,0 +1,23 @@
+[
+  {
+    "id": "app-shell",
+    "title": "App shell",
+    "routes": ["/"],
+    "paths": ["client/app/{globals.css,layout.tsx}", "feature-map.json"]
+  },
+  {
+    "id": "doc-to-sheet",
+    "title": "Doc to sheet",
+    "routes": ["/"],
+    "paths": [
+      "client/app/page.tsx",
+      "client/features/**",
+      "server/modules/documents/**",
+      "server/modules/extraction/**",
+      "server/modules/pricing/**",
+      "server/modules/providers/**",
+      "shared/utils/{csv.test.ts,csv.ts}",
+      "shared/validation/**"
+    ]
+  }
+]
