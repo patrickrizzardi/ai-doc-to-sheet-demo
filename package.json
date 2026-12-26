@@ -6,6 +6,7 @@
     "build": "bun --bun next build client",
     "start": "bun --bun next start client",
     "dev": "bun --bun next dev client",
+    "demo": "bun run build && bun run start",
     "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check . --cache --cache-strategy content --cache-location .cache/prettier",
