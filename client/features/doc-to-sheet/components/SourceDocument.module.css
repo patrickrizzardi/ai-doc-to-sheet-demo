@@ -1,0 +1,104 @@
+.doc {
+  position: relative;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: var(--s5) var(--s5) var(--s6);
+  font: 400 13px / 1.55 var(--serif);
+  box-shadow: 0 1px 0 var(--border);
+  transform: rotate(-0.6deg);
+  margin: var(--s2) var(--s1);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.pageLabel {
+  position: absolute;
+  top: var(--s2);
+  right: var(--s3);
+  font: 600 11px var(--mono);
+  color: light-dark(#5e6a75, #50585f);
+}
+
+.title {
+  font: 700 17px / 1.2 var(--serif);
+  margin: 0 0 2px;
+}
+
+.address {
+  font-size: 12px;
+  color: #4a4a4a;
+  margin-bottom: var(--s3);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--s3);
+  font-size: 12.5px;
+  margin-bottom: var(--s3);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.table td {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.table td:last-child {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.paragraph {
+  margin: 0 0 var(--s2);
+  font-size: 12.5px;
+}
+
+.scrawl {
+  font:
+    italic 600 15px 'Comic Sans MS',
+    'Segoe Print',
+    'Bradley Hand',
+    cursive;
+  color: light-dark(#1d4fa8, #1b4a9e);
+  transform: rotate(-6deg);
+  display: inline-block;
+  position: absolute;
+  right: 20px;
+  bottom: 6px;
+}
+
+.stamp {
+  position: absolute;
+  left: 52%;
+  top: 42%;
+  border: 2px solid #a33;
+  color: #a33;
+  font: 700 12px var(--mono);
+  padding: 2px 6px;
+  transform: rotate(-12deg);
+  opacity: 0.55;
+}
+
+.marked {
+  background: #fff1b8;
+  color: #5c4300;
+  padding: 0 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #b88a00;
+}
+
+@media (max-width: 639px) {
+  .doc {
+    transform: none;
+    margin: 0;
+  }
+}

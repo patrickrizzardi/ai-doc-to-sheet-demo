@@ -1,0 +1,14 @@
+.cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  align-items: center;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  border-top: 1px solid var(--border);
+  padding-top: var(--s3);
+}
+
+.selected {
+  color: var(--text);
+}

@@ -1,9 +1,10 @@
 import type { ReactElement } from 'react';
 
-const DocToSheetView = (): ReactElement => (
-  <main>
-    <h1>Doc to Sheet</h1>
-  </main>
+import { getCostExamples } from './actions.ts';
+import DocToSheetApp from './DocToSheetApp.tsx';
+
+const DocToSheetView = async (): Promise<ReactElement> => (
+  <DocToSheetApp costExamples={await getCostExamples()} />
 );
 
 export default DocToSheetView;
