@@ -58,13 +58,13 @@ Behaviour that goes with them:
 
 ## States
 
-| State | What shows | Main action |
-|---|---|---|
-| Empty | Drop zone, sample link, the fields that will appear as ghost rows, CSV headers with "No row yet" | Extract fields (enabled; with nothing added it says "Add a PDF or paste text first" beside the drop zone) |
-| Extracting | Named steps: Read the PDF ✓ → Extracting 9 invoice fields with {provider}… → Checking totals and dates. Skeleton values, a time hint, Stop | Stop |
-| Results + flags | Ticks, yellow flags with plain-word reasons, an "Edited by you · Revert to AI value" line on edited fields, the AI label, Extract again | Download CSV (OUT header and CSV footer) |
-| Error: file | Red panel "No text found in {file}" with the reason and three ways forward: paste text, sample invoice, another PDF. The OUT panel shows the empty message | Extract fields |
-| Error: provider | Red panel "{Provider} didn't answer in 30 seconds"; the document stays loaded; the provider select shows the failed provider | Switch to Mock (primary), Try again (secondary) |
+| State           | What shows                                                                                                                                                 | Main action                                                                                               |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Empty           | Drop zone, sample link, the fields that will appear as ghost rows, CSV headers with "No row yet"                                                           | Extract fields (enabled; with nothing added it says "Add a PDF or paste text first" beside the drop zone) |
+| Extracting      | Named steps: Read the PDF ✓ → Extracting 9 invoice fields with {provider}… → Checking totals and dates. Skeleton values, a time hint, Stop                 | Stop                                                                                                      |
+| Results + flags | Ticks, yellow flags with plain-word reasons, an "Edited by you · Revert to AI value" line on edited fields, the AI label, Extract again                    | Download CSV (OUT header and CSV footer)                                                                  |
+| Error: file     | Red panel "No text found in {file}" with the reason and three ways forward: paste text, sample invoice, another PDF. The OUT panel shows the empty message | Extract fields                                                                                            |
+| Error: provider | Red panel "{Provider} didn't answer in 30 seconds"; the document stays loaded; the provider select shows the failed provider                               | Switch to Mock (primary), Try again (secondary)                                                           |
 
 - **Not drawn, because they don't apply:** offline banner, no-permission, filters, undo toast, streaming.
 - **Validation:** value fields are checked on blur. The error sits beside the field and keeps the input, for example "February has no 31st. Enter a real date as YYYY-MM-DD, for example 2025-02-28." The document input is checked on Extract.
@@ -82,28 +82,28 @@ Behaviour that goes with them:
 
 One accent. Yellow is reserved for "check this" and is never decoration. Every flag also carries ⚠ and words.
 
-| Role | Light | Dark |
-|---|---|---|
-| bg | #F4F6F7 | #101417 |
-| surface | #FFFFFF | #182026 |
-| surface-2 | #EEF1F3 | #212B33 |
-| border (decorative) | #D5DBE0 | #34414B |
+| Role                         | Light   | Dark    |
+| ---------------------------- | ------- | ------- |
+| bg                           | #F4F6F7 | #101417 |
+| surface                      | #FFFFFF | #182026 |
+| surface-2                    | #EEF1F3 | #212B33 |
+| border (decorative)          | #D5DBE0 | #34414B |
 | border-strong (inputs, ≥3:1) | #7A8691 | #74838F |
-| text | #15202B | #E8EDF1 |
-| text-2 | #4A5763 | #AEB9C2 |
-| text-3 | #5E6A75 | #929EA8 |
-| accent | #0B5F6E | #4FB8C9 |
-| accent-hover | #084B57 | #6CC7D6 |
-| on-accent | #FFFFFF | #06262C |
-| accent-soft | #E3F1F3 | #16343A |
-| warn-bg (flag) | #FFF1B8 | #3D3200 |
-| warn-ink | #5C4300 | #FFE07A |
-| warn-mark (flag border/bar) | #B88A00 | #E0B000 |
-| danger | #B42318 | #FF9C8F |
-| danger-bg | #FDECEA | #3A1C19 |
-| success | #1E7A46 | #6FD39A |
-| focus | #145DCC | #8DBBFF |
-| paper (source document) | #FFFFFF | #E9E9E4 |
+| text                         | #15202B | #E8EDF1 |
+| text-2                       | #4A5763 | #AEB9C2 |
+| text-3                       | #5E6A75 | #929EA8 |
+| accent                       | #0B5F6E | #4FB8C9 |
+| accent-hover                 | #084B57 | #6CC7D6 |
+| on-accent                    | #FFFFFF | #06262C |
+| accent-soft                  | #E3F1F3 | #16343A |
+| warn-bg (flag)               | #FFF1B8 | #3D3200 |
+| warn-ink                     | #5C4300 | #FFE07A |
+| warn-mark (flag border/bar)  | #B88A00 | #E0B000 |
+| danger                       | #B42318 | #FF9C8F |
+| danger-bg                    | #FDECEA | #3A1C19 |
+| success                      | #1E7A46 | #6FD39A |
+| focus                        | #145DCC | #8DBBFF |
+| paper (source document)      | #FFFFFF | #E9E9E4 |
 
 - **Accent reason:** a deep teal ink reads as pen on paper and sits far from the yellow flag hue.
 - **Themes:** light and dark both ship. The default follows the system setting, and the Theme button overrides it. The source document stays paper-coloured in dark, because it is a picture of a document.
@@ -124,8 +124,8 @@ One accent. Yellow is reserved for "check this" and is never decoration. Every f
 
 ## Motion
 
-| Element | Spec |
-|---|---|
-| Extracting step spinner | 900 ms linear infinite rotation; static under `prefers-reduced-motion` |
-| Skeleton values | 1.4 s linear shimmer; static under `prefers-reduced-motion`; removed as soon as values arrive |
-| Results arriving, state and theme changes | instant, no animation |
+| Element                                   | Spec                                                                                          |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Extracting step spinner                   | 900 ms linear infinite rotation; static under `prefers-reduced-motion`                        |
+| Skeleton values                           | 1.4 s linear shimmer; static under `prefers-reduced-motion`; removed as soon as values arrive |
+| Results arriving, state and theme changes | instant, no animation                                                                         |
