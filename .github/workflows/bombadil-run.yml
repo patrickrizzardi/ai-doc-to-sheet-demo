@@ -70,7 +70,7 @@ jobs:
           {
             echo "Commit: ${GITHUB_SHA}"
             echo "Download the ${ARTIFACT_PREFIX}-${{ matrix.name }} artifact into bombadil-output/, then on that commit:"
-            echo '  bun install --frozen-lockfile && { [ "$(bun pm pkg get scripts.build)" = "{}" ] || bun run build; } && bun run browser:install'
+            echo "  bun install --frozen-lockfile && { [ \"\$(bun pm pkg get scripts.build)\" = \"{}\" ] || bun run build; } && bun run browser:install"
             echo "  $(cat bombadil-output/${{ matrix.name }}.reproduce.txt)"
             names="$(grep -oE '[$][{][A-Za-z0-9_]+[}]' tests/bombadil/config.json | sed -E 's/^[$][{]//; s/[}]$//' | sort -u | paste -sd' ' -)"
             if [ -n "$names" ]; then echo "The replay needs these environment variables set, as in the run (the placeholders of tests/bombadil/config.json): ${names}"; fi
