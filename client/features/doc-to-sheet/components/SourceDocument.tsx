@@ -7,6 +7,8 @@ import styles from './SourceDocument.module.css';
 import { markedPartsOf, sourceBlocksOf } from './sourceDocumentLayout.ts';
 import type { SourceBlock } from './sourceDocumentLayout.ts';
 
+const TOTAL_ROW_LABEL = /^total\b/i;
+
 interface SourceDocumentProps {
   readonly document: LoadedDocument;
   readonly highlights: ReadonlyArray<string>;
@@ -68,7 +70,10 @@ const BlockView = ({ block, highlights }: BlockViewProps): ReactElement => {
         <table className={styles.table}>
           <tbody>
             {block.rows.map((row) => (
-              <tr key={`${row.description}${row.amount}`}>
+              <tr
+                key={`${row.description}${row.amount}`}
+                className={TOTAL_ROW_LABEL.test(row.description) ? styles.totalRow : undefined}
+              >
                 <td>
                   <MarkedText text={row.description} highlights={highlights} />
                 </td>

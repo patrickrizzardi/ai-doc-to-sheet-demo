@@ -18,7 +18,7 @@
   vertical-align: top;
 }
 
-.fieldName {
+.ledger td.fieldName {
   font-weight: 600;
   white-space: nowrap;
   width: 1%;
@@ -26,7 +26,7 @@
   padding-top: 14px;
 }
 
-.tick {
+.ledger td.tick {
   width: 1%;
   white-space: nowrap;
   font-size: var(--fs-sm);
@@ -80,7 +80,7 @@
   background: var(--warn-bg);
 }
 
-.flag .fieldName {
+.flag td.fieldName {
   box-shadow: inset 4px 0 0 var(--warn-mark);
 }
 
@@ -160,18 +160,18 @@
     border: 0;
   }
 
-  .fieldName {
+  .ledger td.fieldName {
     grid-column: 1;
     padding-bottom: 0;
   }
 
-  .tick {
+  .ledger td.tick {
     grid-column: 2;
     grid-row: 1;
     padding-bottom: 0;
   }
 
-  .valueCell {
+  .ledger td.valueCell {
     grid-column: 1 / -1;
     padding-top: var(--s1);
   }
@@ -181,7 +181,7 @@
     box-shadow: inset 4px 0 0 var(--warn-mark);
   }
 
-  .flag .fieldName {
+  .flag td.fieldName {
     box-shadow: none;
   }
 

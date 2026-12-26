@@ -102,3 +102,7 @@
     margin: 0;
   }
 }
+
+.totalRow td {
+  font-weight: 700;
+}
