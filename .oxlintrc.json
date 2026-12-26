@@ -1,12 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "import",
-    "react",
-    "jsx-a11y",
-    "nextjs"
-  ],
+  "plugins": ["typescript", "import", "react", "jsx-a11y", "nextjs"],
   "jsPlugins": [
     "./tools/oxlint/no-prose-comments.mjs",
     "./tools/oxlint/module-boundaries.mjs",
@@ -60,38 +54,17 @@
     "no-template-curly-in-string": "error",
     "no-unmodified-loop-condition": "error",
     "no-unused-private-class-members": "error",
-    "arrow-body-style": [
-      "error",
-      "as-needed"
-    ],
-    "complexity": [
-      "error",
-      20
-    ],
-    "curly": [
-      "error",
-      "all"
-    ],
+    "arrow-body-style": ["error", "as-needed"],
+    "complexity": ["error", 20],
+    "curly": ["error", "all"],
     "default-case": "error",
     "default-case-last": "error",
     "eqeqeq": "error",
-    "func-style": [
-      "error",
-      "expression"
-    ],
+    "func-style": ["error", "expression"],
     "guard-for-in": "error",
-    "max-classes-per-file": [
-      "error",
-      1
-    ],
-    "max-depth": [
-      "warn",
-      6
-    ],
-    "max-lines": [
-      "error",
-      750
-    ],
+    "max-classes-per-file": ["error", 1],
+    "max-depth": ["warn", 6],
+    "max-lines": ["error", 750],
     "max-lines-per-function": [
       "error",
       {
@@ -100,18 +73,9 @@
         "skipComments": true
       }
     ],
-    "max-nested-callbacks": [
-      "error",
-      4
-    ],
-    "max-params": [
-      "error",
-      4
-    ],
-    "max-statements": [
-      "error",
-      40
-    ],
+    "max-nested-callbacks": ["error", 4],
+    "max-params": ["error", 4],
+    "max-statements": ["error", 40],
     "new-cap": "error",
     "no-alert": "error",
     "no-bitwise": "error",
@@ -142,10 +106,7 @@
     "no-new": "error",
     "no-new-func": "error",
     "no-param-reassign": "error",
-    "no-return-assign": [
-      "error",
-      "except-parens"
-    ],
+    "no-return-assign": ["error", "except-parens"],
     "no-script-url": "error",
     "no-unneeded-ternary": "error",
     "no-useless-call": "error",
@@ -195,15 +156,9 @@
       "error",
       {
         "paths": {
-          "@client/*": [
-            "./client/*"
-          ],
-          "@server/*": [
-            "./server/*"
-          ],
-          "@shared/*": [
-            "./shared/*"
-          ]
+          "@client/*": ["./client/*"],
+          "@server/*": ["./server/*"],
+          "@shared/*": ["./shared/*"]
         }
       }
     ],
@@ -247,20 +202,14 @@
     "typescript/ban-tslint-comment": "error",
     "typescript/class-literal-property-style": "error",
     "typescript/consistent-generic-constructors": "error",
-    "typescript/consistent-indexed-object-style": [
-      "error",
-      "record"
-    ],
+    "typescript/consistent-indexed-object-style": ["error", "record"],
     "typescript/consistent-type-assertions": [
       "error",
       {
         "assertionStyle": "as"
       }
     ],
-    "typescript/consistent-type-definitions": [
-      "error",
-      "interface"
-    ],
+    "typescript/consistent-type-definitions": ["error", "interface"],
     "typescript/no-confusing-non-null-assertion": "error",
     "typescript/no-inferrable-types": "error",
     "typescript/prefer-for-of": "error",
@@ -330,12 +279,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.ts",
-        "**/*.tsx",
-        "**/*.mts",
-        "**/*.cts"
-      ],
+      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",
         "getter-return": "off",
@@ -354,9 +298,7 @@
       }
     },
     {
-      "files": [
-        "**/migrations/**/*.ts"
-      ],
+      "files": ["**/migrations/**/*.ts"],
       "rules": {
         "max-lines-per-function": "off",
         "max-lines": "off",
@@ -364,12 +306,7 @@
       }
     },
     {
-      "files": [
-        "**/*.spec.ts",
-        "__testUtils__/**/*.ts",
-        "**/*.test.ts",
-        "**/tests/**/*.ts"
-      ],
+      "files": ["**/*.spec.ts", "__testUtils__/**/*.ts", "**/*.test.ts", "**/tests/**/*.ts"],
       "rules": {
         "no-empty-function": "off",
         "arrow-body-style": "off",

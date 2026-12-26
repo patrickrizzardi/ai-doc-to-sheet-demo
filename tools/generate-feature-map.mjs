@@ -5,7 +5,7 @@ import * as prettier from 'prettier';
 
 import { isRouteFile, readRoutes } from './feature-map-routes.mjs';
 
-const ENTRY_FILES = ['client/main.ts', 'client/App.vue'];
+const ENTRY_FILES = ['client/app/layout.tsx'];
 const FEATURES_DIR = 'client/features';
 
 const featureOf = (file) => {

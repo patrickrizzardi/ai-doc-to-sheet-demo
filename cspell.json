@@ -15,18 +15,18 @@
   ],
   "language": "en",
   "words": [
+    "behaviour",
     "kysely",
+    "mgmt",
     "rhysd",
-    "tsgolint"
+    "rizzardi",
+    "tsgolint",
+    "unpdf",
+    "upwork",
+    "vaillant"
   ],
   "flagWords": [],
-  "ignorePaths": [
-    "*.spec.ts",
-    "*.test.ts",
-    "*.test.ts.snap",
-    "cspell.json",
-    "**/next-env.d.ts"
-  ],
+  "ignorePaths": ["*.spec.ts", "*.test.ts", "*.test.ts.snap", "cspell.json", "**/next-env.d.ts"],
   "useGitignore": true,
   "allowCompoundWords": true,
   "enabledFileTypes": {
