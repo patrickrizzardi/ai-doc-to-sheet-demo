@@ -1,0 +1,14 @@
+{
+  "minTokens": 50,
+  "threshold": 0,
+  "ignore": [
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/*.test.ts.snap",
+    "**/.next/**",
+    "**/next-env.d.ts"
+  ],
+  "reporters": [
+    "console"
+  ]
+}

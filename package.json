@@ -1,0 +1,45 @@
+{
+  "name": "ai-doc-to-sheet-demo",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun --bun next build client",
+    "start": "bun --bun next start client",
+    "dev": "bun --bun next dev client",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check . --cache --cache-strategy content --cache-location .cache/prettier",
+    "spell": "cspell --no-progress --cache --cache-strategy content --cache-location .cache/cspell \"**\"",
+    "knip": "knip",
+    "jscpd": "jscpd .",
+    "markdown": "bun tools/check-markdown.mjs",
+    "baselines": "bun tools/check-baselines-shrink.mjs",
+    "typecheck": "bun tools/check-types.mjs",
+    "infra": "bun tools/check-infra.mjs",
+    "validate": "bun run --no-exit-on-error --parallel markdown baselines typecheck lint format:check spell knip jscpd"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cspell": "^10.7.0",
+    "fast-check": "^5.0.1",
+    "jscpd": "^5.4.4",
+    "knip": "^6.58.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  }
+}

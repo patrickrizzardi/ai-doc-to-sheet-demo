@@ -1,0 +1,35 @@
+{
+  "version": "0.2",
+  "dictionaries": [
+    "en_US",
+    "companies",
+    "typescript",
+    "softwareTerms",
+    "bash",
+    "css",
+    "html",
+    "node",
+    "npm",
+    "filetypes",
+    "fonts"
+  ],
+  "language": "en",
+  "words": [
+    "kysely",
+    "rhysd",
+    "tsgolint"
+  ],
+  "flagWords": [],
+  "ignorePaths": [
+    "*.spec.ts",
+    "*.test.ts",
+    "*.test.ts.snap",
+    "cspell.json",
+    "**/next-env.d.ts"
+  ],
+  "useGitignore": true,
+  "allowCompoundWords": true,
+  "enabledFileTypes": {
+    "typescript": true
+  }
+}

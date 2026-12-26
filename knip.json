@@ -1,0 +1,10 @@
+{
+  "entry": [
+    "client/next.config.ts",
+    "client/app/**/{page,layout,template,loading,error,global-error,not-found,route}.{ts,tsx}",
+    "tools/bun-test-setup.mjs"
+  ],
+  "ignore": [
+    "client/next-env.d.ts"
+  ]
+}
