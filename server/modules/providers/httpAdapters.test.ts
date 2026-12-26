@@ -3,6 +3,7 @@ import { afterAll, expect, test } from 'bun:test';
 import { createAnthropicAdapter } from './anthropicAdapter.ts';
 import { createOpenAiAdapter } from './openaiAdapter.ts';
 import { readProviderConfig } from './providerConfig.ts';
+import type { ProviderConfig } from './providerConfig.ts';
 import type { ProviderRequest } from './providerTypes.ts';
 
 const request: ProviderRequest = {
@@ -41,7 +42,7 @@ afterAll(async () => {
   await stub.stop(true);
 });
 
-const configFor = (path: string, timeout: string) => {
+const configFor = (path: string, timeout: string): ProviderConfig => {
   const result = readProviderConfig({
     OPENAI_API_KEY: 'test-openai-key',
     ANTHROPIC_API_KEY: 'test-anthropic-key',
@@ -49,7 +50,9 @@ const configFor = (path: string, timeout: string) => {
     ANTHROPIC_BASE_URL: `http://127.0.0.1:${stub.port}${path}`,
     PROVIDER_TIMEOUT_MS: timeout,
   });
-  if (!result.ok) throw new Error(result.message);
+  if (!result.ok) {
+    throw new Error(result.message);
+  }
   return result.config;
 };
 
@@ -82,7 +85,9 @@ test('Medium: a provider that does not answer in time is a timeout problem, and 
   const slow = await createAnthropicAdapter(configFor('/slow', '50')).complete(request);
   expect(!slow.ok && slow.problem.kind).toBe('timeout');
   const withoutKey = readProviderConfig({});
-  if (!withoutKey.ok) throw new Error(withoutKey.message);
+  if (!withoutKey.ok) {
+    throw new Error(withoutKey.message);
+  }
   const missing = await createOpenAiAdapter(withoutKey.config).complete(request);
   expect(!missing.ok && missing.problem.kind).toBe('not_configured');
 });

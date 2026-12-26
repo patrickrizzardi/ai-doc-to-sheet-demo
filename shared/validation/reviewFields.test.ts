@@ -4,6 +4,7 @@ import * as fc from 'fast-check';
 import { assertProperty } from '../utils/assertProperty.ts';
 import { formatCents } from './fieldValidators.ts';
 import { reviewFields } from './reviewFields.ts';
+import type { FieldReview } from './reviewFields.ts';
 import type { AiField } from './extractionSchemas.ts';
 
 const MAX_CENTS = 100_000_000_000;
@@ -28,7 +29,10 @@ const invoiceValues = (subtotal: number, vat: number, total: number): Record<str
   total: formatCents(total),
 });
 
-const reviewTotal = (values: Record<string, string>, editedNames: Array<string> = []) => {
+const reviewTotal = (
+  values: Record<string, string>,
+  editedNames: Array<string> = [],
+): FieldReview | undefined => {
   const aiFields = Object.entries(values).map(([name, value]) => highConfidence(name, value));
   const reviews = reviewFields({ kind: 'invoice', values, aiFields, editedNames });
   return reviews.find((review) => review.name === 'total');
