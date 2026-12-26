@@ -22,7 +22,7 @@ const TEST_FILE = /\.(?:test|spec)\.[cm]?[jt]sx?$/;
 const PARSED_FILE = /\.(?:[cm]?[jt]sx?|vue)$/;
 const IMPORT = /\b(?:from\s*|import\s*(\()?\s*)(['"])([^'"]+)\2/g;
 const PARAM_SEGMENT = /^:([A-Za-z0-9_]+)(\([^)]*\))?([?*+]?)$/;
-const GLOB_CHARACTERS = /[*?[\]{}()!,\\]/;
+const GLOB_SPECIAL_CHARACTERS = /[\\?*[\]{},!]/g;
 const EXTENSIONS = ['', '.ts', '.tsx', '.mts', '.vue', '.js', '.mjs', '.json', '.css'];
 const STALE_MESSAGE = [
   'feature-map.json is stale: the routes, the files a route reaches or the feature folders changed and the map was not regenerated.',
@@ -114,14 +114,7 @@ for (const file of files.filter(isProduction)) {
   }
 }
 
-const plain = (name) => {
-  if (GLOB_CHARACTERS.test(name)) {
-    throw new Error(
-      `${name} contains a glob character, so it cannot be written into a feature-map path. Rename it, or teach tools/generate-feature-map.mjs to escape it.`,
-    );
-  }
-  return name;
-};
+const escaped = (name) => name.replaceAll(GLOB_SPECIAL_CHARACTERS, '\\$&');
 
 const collapse = (covered) => {
   const whole = [...byDirectory]
@@ -137,12 +130,12 @@ const collapse = (covered) => {
   const looseGlobs = looseDirectories.map((directory) => {
     const names = loose
       .filter((file) => path.posix.dirname(file) === directory)
-      .map((file) => plain(path.posix.basename(file)))
+      .map((file) => escaped(path.posix.basename(file)))
       .sort();
-    const prefix = directory === '.' ? '' : `${plain(directory)}/`;
+    const prefix = directory === '.' ? '' : `${escaped(directory)}/`;
     return names.length === 1 ? `${prefix}${names[0]}` : `${prefix}{${names.join(',')}}`;
   });
-  return [...topmost.map((directory) => `${plain(directory)}/**`), ...looseGlobs].sort();
+  return [...topmost.map((directory) => `${escaped(directory)}/**`), ...looseGlobs].sort();
 };
 
 const humanize = (id) => {
