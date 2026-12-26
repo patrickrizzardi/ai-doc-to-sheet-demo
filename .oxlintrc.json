@@ -29,7 +29,6 @@
     "tools/**",
     "scripts/test-affected.ts",
     ".claude/**",
-    "**/.next/**",
     "**/next-env.d.ts"
   ],
   "rules": {
