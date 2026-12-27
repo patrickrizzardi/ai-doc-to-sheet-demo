@@ -1,0 +1,191 @@
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger th {
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.ledger td {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.ledger td.fieldName {
+  font-weight: 600;
+  white-space: nowrap;
+  width: 1%;
+  font-size: var(--fs-sm);
+  padding-top: 14px;
+}
+
+.ledger td.tick {
+  width: 1%;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  padding-top: 14px;
+}
+
+.source {
+  display: none;
+}
+
+@container (min-width: 900px) {
+  .source {
+    display: table-cell;
+    color: var(--text-2);
+    font: italic 400 var(--fs-xs) / 1.4 var(--serif);
+    max-width: 28ch;
+  }
+}
+
+.okText {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.warnText {
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+
+.dangerText {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.value {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r1);
+  background: var(--surface);
+  padding: var(--s1) var(--s2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  resize: none;
+  field-sizing: content;
+}
+
+.flag td {
+  background: var(--warn-bg);
+}
+
+.flag td.fieldName {
+  box-shadow: inset 4px 0 0 var(--warn-mark);
+}
+
+.flag .value {
+  border-color: var(--warn-mark);
+  border-width: 2px;
+}
+
+.edited .value {
+  border-color: var(--accent);
+}
+
+.invalid .value {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+.reason {
+  font-size: var(--fs-sm);
+  color: var(--warn-ink);
+  margin-top: var(--s1);
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.fieldError {
+  color: var(--danger);
+  font-size: var(--fs-sm);
+  margin-top: var(--s1);
+  font-weight: 600;
+}
+
+.editedNote {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  margin-top: var(--s1);
+}
+
+.ghostRow td {
+  color: var(--text-3);
+}
+
+.skeleton {
+  height: 36px;
+  border-radius: var(--r1);
+  background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .ledger thead {
+    display: none;
+  }
+
+  .ledger tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ledger td {
+    border: 0;
+  }
+
+  .ledger td.fieldName {
+    grid-column: 1;
+    padding-bottom: 0;
+  }
+
+  .ledger td.tick {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 0;
+  }
+
+  .ledger td.valueCell {
+    grid-column: 1 / -1;
+    padding-top: var(--s1);
+  }
+
+  .flag {
+    background: var(--warn-bg);
+    box-shadow: inset 4px 0 0 var(--warn-mark);
+  }
+
+  .flag td.fieldName {
+    box-shadow: none;
+  }
+
+  .value {
+    min-height: 44px;
+  }
+}

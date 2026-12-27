@@ -1,0 +1,76 @@
+.scroll {
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+}
+
+.table {
+  border-collapse: collapse;
+  font: 400 var(--fs-sm) / 1.4 var(--mono);
+  min-width: 100%;
+}
+
+.table th,
+.table td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: var(--s2) var(--s3);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.flagged {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.rowNumber {
+  color: var(--text-3);
+  width: 1%;
+  text-align: right;
+  background: var(--surface-2);
+}
+
+.noRow {
+  color: var(--text-2);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s3) var(--s4);
+}
+
+.note {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.problem {
+  font-size: var(--fs-sm);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.meta {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.download {
+  display: block;
+}
+
+@media (max-width: 639px) {
+  .download {
+    display: none;
+  }
+}

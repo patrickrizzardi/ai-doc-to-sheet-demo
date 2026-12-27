@@ -1,0 +1,7 @@
+{
+  "serverCommand": ["bun", "run", "start"],
+  "portVariable": "PORT",
+  "serverEnvironment": {},
+  "readyPath": "/",
+  "startPath": "/"
+}

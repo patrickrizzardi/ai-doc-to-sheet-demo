@@ -1,0 +1,31 @@
+.page {
+  padding: var(--s5) var(--pad) var(--s7);
+}
+
+.work {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+}
+
+.arrow {
+  display: none;
+}
+
+.csv {
+  margin-top: var(--gap);
+}
+
+@media (min-width: 1024px) {
+  .work {
+    grid-template-columns: minmax(380px, 1fr) 40px minmax(460px, 1.25fr);
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    color: var(--text-3);
+    font-size: 28px;
+    align-self: center;
+  }
+}
