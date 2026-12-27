@@ -28,6 +28,14 @@ const FUNCTION_TYPES = new Set([
   'FunctionDeclaration',
 ]);
 const NOT_HAND_EDITABLE = 'Do not hand-edit feature-map.json.';
+const PACKAGE_NAME = /^(?:@[^/]+\/)?[^/]+/;
+const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
+const DEPENDENCY_NAMES = new Set([
+  ...Object.keys(packageJson.dependencies ?? {}),
+  ...Object.keys(packageJson.devDependencies ?? {}),
+]);
+
+const isPackageImport = (source) => DEPENDENCY_NAMES.has(PACKAGE_NAME.exec(source)?.[0] ?? '');
 
 export const isRouteFile = () => false;
 
@@ -143,9 +151,9 @@ const shownSourceOf = (fn, imports, pageFile) => {
       : [fn.body];
   const name = returned.length === 1 && returned[0] !== null ? elementNameOf(returned[0]) : null;
   const source = name === null ? undefined : imports.get(name);
-  if (source === undefined) {
+  if (source === undefined || isPackageImport(source)) {
     throw readerError(
-      `${pageFile} has a default export that does not return exactly one JSX element whose tag is a component imported from a project file, so its feature cannot be derived. Write the page as a function with one return of <View />, with View imported from client/features/<feature>/ (no wrapper element, no second return).`,
+      `${pageFile} has a default export that does not return exactly one JSX element whose tag is a component imported from a project file, so its feature cannot be derived. Write the page as a function with one return of <View />, with View imported from client/features/<feature>/. A wrapper element such as <Suspense> or <Fragment>, a second return, or a tag imported from a package is refused.`,
     );
   }
   return source;
@@ -189,6 +197,11 @@ const leafOf = (pageFile, { fileSet, resolveImport }) => {
     .filter((segment) => segment !== null);
   const fullPath = `/${segments.join('/')}`;
   const source = viewSourceOf(pageFile);
+  if (isPackageImport(source)) {
+    throw readerError(
+      `Route "${fullPath}" (${pageFile}) shows \`${source}\`, an import from a package, so its feature cannot be derived. A page shows one view imported from a project file in client/features/<feature>/.`,
+    );
+  }
   const viewFile = resolveImport(source, pageFile);
   if (viewFile === undefined) {
     throw readerError(
